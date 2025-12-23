@@ -1,37 +1,17 @@
 <?php
+
 namespace App\Models;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Job {
-    public static function all():array {
-        return [
-            [
-                'title' => 'Frontend Developer',
-                'location' => 'Remote',
-                'type' => 'Full-time',
-                'id' => 1,
-            ],
-            [
-                'title' => 'Backend Developer',
-                'location' => 'New York, NY',
-                'type' => 'Part-time',
-                'id' => 2,
-            ],
-            [
-                'title' => 'UI/UX Designer',
-                'location' => 'San Francisco, CA',
-                'type' => 'Contract',
-                'id' => 3,
-            ],
-        ];
-    }
+use Illuminate\Database\Eloquent\Model;
 
-    public static function find(int $id):array {
-        $jobs = self::all();
-        foreach ($jobs as $job) {
-            if ($job['id'] === $id) {
-                return $job;
-            }
-        }
-        abort(404);
-    }
+class Job extends Model{
+    use HasFactory;
+    protected $table = 'job_listing';
+
+    protected $fillable = [
+        'title',
+        'location',
+        'type',
+    ];
 }

@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('job_listing', function (Blueprint $table) {
             $table->id();
+            // $table->unsignedBigInteger('employer_id')->nullable();
+            $table->foreignIdFor(\App\Models\Employer::class);
             $table->string('title');
             $table->string('location');
             $table->string('type');
