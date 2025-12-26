@@ -14,4 +14,13 @@ class Job extends Model{
         'location',
         'type',
     ];
+
+    public function employer()
+    {
+        return $this->belongsTo(Employer::class, 'employer_id');
+    }
+
+    public function tags() {
+      return $this->belongsToMany(\App\Models\Tag::class, 'job_tag', 'job_listing_id', 'tag_id');
+    }
 }
