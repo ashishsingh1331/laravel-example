@@ -56,10 +56,11 @@
 </nav>
 
 <header class="bg-white shadow">
-    <div class="mx-auto max-w-7xl py-6 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl py-6 px-4 sm:px-6 lg:px-8 sm:flex sm:justify-between">
         <h1 class="text-3xl font-bold text-gray-900">
             {{ $heading }}
         </h1>
+        <x-button href="/jobs/create" class="mt-4">Post a job</x-button>
     </div>
 
 </header>

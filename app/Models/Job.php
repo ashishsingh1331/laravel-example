@@ -9,11 +9,16 @@ class Job extends Model{
     use HasFactory;
     protected $table = 'job_listing';
 
-    protected $fillable = [
-        'title',
-        'location',
-        'type',
-    ];
+    // // Fields that are mass assignable
+    // protected $fillable = [
+    //     'title',
+    //     'location',
+    //     'type',
+    //     'employer_id',
+    // ];
+
+    // Disable mass assignment protection
+    protected $guarded = [];
 
     public function employer()
     {
